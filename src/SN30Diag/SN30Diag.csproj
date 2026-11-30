@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <!-- Loaded into the Ultimate Software process (.NET Framework 4.5, 32-bit). -->
+    <TargetFramework>net45</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>SN30Diag</AssemblyName>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+</Project>
