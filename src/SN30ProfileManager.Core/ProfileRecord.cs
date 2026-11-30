@@ -40,7 +40,11 @@ public sealed class ProfileRecord : IEquatable<ProfileRecord>
         get
         {
             using var sha = SHA256.Create();
+#if NET
+            return Convert.ToHexString(sha.ComputeHash(bytes)).ToLowerInvariant();
+#else
             return BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-", string.Empty).ToLowerInvariant();
+#endif
         }
     }
 

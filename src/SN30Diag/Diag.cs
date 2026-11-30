@@ -144,7 +144,11 @@ public static class Diag
 
             try
             {
+#if NET
+                var interfaceData = new NativeMethods.SpDeviceInterfaceData { CbSize = Marshal.SizeOf<NativeMethods.SpDeviceInterfaceData>() };
+#else
                 var interfaceData = new NativeMethods.SpDeviceInterfaceData { CbSize = Marshal.SizeOf(typeof(NativeMethods.SpDeviceInterfaceData)) };
+#endif
                 for (var index = 0; NativeMethods.SetupDiEnumDeviceInterfaces(deviceSet, IntPtr.Zero, ref hidGuid, index, ref interfaceData); index++)
                 {
                     var path = GetDevicePath(deviceSet, ref interfaceData);
@@ -197,7 +201,11 @@ public static class Diag
             try
             {
                 var text = string.Empty;
+#if NET
+                var attributes = new NativeMethods.HiddAttributes { Size = Marshal.SizeOf<NativeMethods.HiddAttributes>() };
+#else
                 var attributes = new NativeMethods.HiddAttributes { Size = Marshal.SizeOf(typeof(NativeMethods.HiddAttributes)) };
+#endif
                 if (NativeMethods.HidD_GetAttributes(handle, ref attributes))
                 {
                     text += $"PID={attributes.ProductId:X4} ver={attributes.VersionNumber:X4} ";

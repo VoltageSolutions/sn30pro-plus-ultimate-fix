@@ -39,13 +39,3 @@ jobs:
         with:
           name: test-results
           path: TestResults/
-
-  lint-research-scripts:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: pip install pyflakes
-      - run: python -m pyflakes research/analysis

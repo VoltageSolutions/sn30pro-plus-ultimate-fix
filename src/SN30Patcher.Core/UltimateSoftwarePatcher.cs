@@ -118,7 +118,11 @@ public static class UltimateSoftwarePatcher
     public static string ComputeSha256(byte[] data)
     {
         using var sha = SHA256.Create();
+#if NET
+        return Convert.ToHexString(sha.ComputeHash(data)).ToLowerInvariant();
+#else
         return BitConverter.ToString(sha.ComputeHash(data)).Replace("-", string.Empty).ToLowerInvariant();
+#endif
     }
 
     private sealed class PatchContext
