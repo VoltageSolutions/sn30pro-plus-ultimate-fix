@@ -1,0 +1,19 @@
+# Local reference material: 8BitDo's binaries, third-party tools, firmware. Never commit these.
+references/
+*.exe
+*.dll
+*.dat
+*.pdb
+# Personal controller profile backups and logs
+*.bin
+*.log
+ErrLog/
+LogData/
+Config/
+# Build and test output
+bin/
+obj/
+dist/
+TestResults/
+.vs/
+*.user

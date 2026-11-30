@@ -1,0 +1,11 @@
+# Keeps NuGet packages and GitHub Actions up to date with weekly pull requests (which CI then checks).
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: /
+    schedule:
+      interval: monthly
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

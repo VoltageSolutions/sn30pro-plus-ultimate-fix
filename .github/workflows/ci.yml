@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore
+        run: dotnet restore SN30ProPlusFix.sln
+
+      - name: Lint (formatting and code style)
+        run: dotnet format SN30ProPlusFix.sln --verify-no-changes --no-restore
+
+      - name: Build (warnings are errors in CI)
+        run: dotnet build SN30ProPlusFix.sln -c Release --no-restore
+
+      - name: Test
+        run: dotnet test SN30ProPlusFix.sln -c Release --no-build --logger trx --results-directory TestResults
+
+      - name: Package
+        id: package
+        shell: pwsh
+        run: |
+          $output = pwsh build/Package.ps1 -Configuration Release
+          $output | ForEach-Object { Write-Output $_ }
+          $output | Where-Object { $_ -match '^(version|zip)=' } | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+
+      - name: Upload PR build (unzipped staging folder)
+        uses: actions/upload-artifact@v7
+        with:
+          name: SN30Pro-Plus-6.02-Fix-pr${{ github.event.pull_request.number || github.run_number }}
+          path: dist/SN30Pro-Plus-6.02-Fix-v${{ steps.package.outputs.version }}
+          retention-days: 14
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results
+          path: TestResults/

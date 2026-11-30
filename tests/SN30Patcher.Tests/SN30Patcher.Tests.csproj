@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>SN30Fix.Patcher.Tests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="MSTest.TestAdapter" Version="3.6.4" />
+    <PackageReference Include="MSTest.TestFramework" Version="3.6.4" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\SN30Patcher.Core\SN30Patcher.Core.csproj" />
+    <ProjectReference Include="..\..\src\SN30Diag\SN30Diag.csproj" />
+    <ProjectReference Include="..\FakeUltimateSoftware\FakeUltimateSoftware.csproj" />
+  </ItemGroup>
+</Project>

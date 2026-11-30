@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- net45: loaded into the Ultimate Software process. net8.0: lets the tests patch against the real hooks. -->
+    <TargetFrameworks>net45;net8.0</TargetFrameworks>
+    <AssemblyName>SN30Diag</AssemblyName>
+    <RootNamespace>SN30Diag</RootNamespace>
+    <Description>Optional logging hooks added to the Ultimate Software by SN30Patcher --diag.</Description>
+  </PropertyGroup>
+</Project>

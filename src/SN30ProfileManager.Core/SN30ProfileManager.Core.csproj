@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- net48 for SN30ProfileManager.exe, net8.0 so the tests run anywhere. -->
+    <TargetFrameworks>net48;net8.0</TargetFrameworks>
+    <RootNamespace>SN30Fix.ProfileManager</RootNamespace>
+    <Description>SN30 Pro+ profile protocol, backup, verify and restore.</Description>
+  </PropertyGroup>
+</Project>

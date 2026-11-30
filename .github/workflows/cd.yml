@@ -1,0 +1,55 @@
+name: CD
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cd-main
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore
+        run: dotnet restore SN30ProPlusFix.sln
+
+      - name: Build
+        run: dotnet build SN30ProPlusFix.sln -c Release --no-restore
+
+      - name: Package
+        id: package
+        shell: pwsh
+        run: |
+          $output = pwsh build/Package.ps1 -Configuration Release
+          $output | ForEach-Object { Write-Output $_ }
+          $output | Where-Object { $_ -match '^(version|zip)=' } | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: SN30Pro-Plus-6.02-Fix-v${{ steps.package.outputs.version }}
+          path: ${{ steps.package.outputs.zip }}
+
+      - name: Publish release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "v${{ steps.package.outputs.version }}"
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -eq 0) {
+            Write-Output "::notice::Release $tag already exists. Bump <Version> in Directory.Build.props to publish a new one."
+            exit 0
+          }
+          gh release create $tag "${{ steps.package.outputs.zip }}" --title "SN30 Pro+ 6.02 Fix $tag" --generate-notes --target $env:GITHUB_SHA
