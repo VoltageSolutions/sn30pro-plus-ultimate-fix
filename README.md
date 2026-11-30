@@ -8,6 +8,10 @@ This project patches **your own copy** of the classic Ultimate Software so that 
 
 > This project is unofficial. Voltage Solutions is not affiliated with or endorsed by 8BitDo. Use at your own risk, and back up your profile first (see below). This repository does not contain or distribute any 8BitDo software.
 
+<img src="./docs/app-example.png" width="750">
+
+*8BitDo Ultimate Software connected to an SN30 Pro+ running Firmware 6.02.*
+
 ## What you need
 
 - Windows 10 or 11 (.NET Framework 4.8 is built-in)
