@@ -1,5 +1,3 @@
-# CD: runs when a pull request is merged into main. Builds, tests, packages the release zip and publishes a GitHub
-# release named after the version in Directory.Build.props. To publish a new release, bump <Version> in the same PR.
 name: CD
 
 on:
@@ -29,9 +27,6 @@ jobs:
 
       - name: Build
         run: dotnet build SN30ProPlusFix.sln -c Release --no-restore
-
-      - name: Test
-        run: dotnet test SN30ProPlusFix.sln -c Release --no-build
 
       - name: Package
         id: package

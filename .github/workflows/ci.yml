@@ -1,4 +1,3 @@
-# CI: runs on every pull request. Proves the code is formatted, builds without warnings, and passes the tests.
 name: CI
 
 on:
