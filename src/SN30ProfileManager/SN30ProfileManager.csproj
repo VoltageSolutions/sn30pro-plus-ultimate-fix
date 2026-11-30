@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <!-- 8BitDoAdvance.dll is a 32-bit native DLL, so this must run as a 32-bit process. -->
+    <PlatformTarget>x86</PlatformTarget>
+    <AssemblyName>SN30ProfileManager</AssemblyName>
+    <RootNamespace>SN30Fix.ProfileManagerApp</RootNamespace>
+    <Description>Back up, verify and restore the SN30 Pro+ profile on firmware 6.02.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SN30ProfileManager.Core\SN30ProfileManager.Core.csproj" />
+    <None Include="SN30-*.bat" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

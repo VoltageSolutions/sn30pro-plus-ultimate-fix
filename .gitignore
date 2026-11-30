@@ -10,8 +10,10 @@ references/
 ErrLog/
 LogData/
 Config/
-# Build output
+# Build and test output
 bin/
 obj/
 dist/
+TestResults/
 .vs/
+*.user

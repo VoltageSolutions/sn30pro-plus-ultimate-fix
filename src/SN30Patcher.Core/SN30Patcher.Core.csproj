@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- net48 for SN30Patcher.exe, net8.0 so the tests run anywhere. -->
+    <TargetFrameworks>net48;net8.0</TargetFrameworks>
+    <RootNamespace>SN30Fix.Patcher</RootNamespace>
+    <Description>Adds the SN30 Pro+ firmware 6.02 handshake to 8BitDo Ultimate Software.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="dnlib" Version="4.5.0" />
+  </ItemGroup>
+</Project>

@@ -1,19 +1,23 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <!-- .NET Framework 4.8 ships with Windows 10/11, so users need nothing extra installed. -->
+    <!-- .NET Framework 4.8 ships with Windows 10 and 11, so users install nothing. -->
     <TargetFramework>net48</TargetFramework>
-    <LangVersion>latest</LangVersion>
-    <Nullable>annotations</Nullable>
     <AssemblyName>SN30Patcher</AssemblyName>
-    <Version>1.0.0</Version>
-    <Description>Patches the classic 8BitDo Ultimate Software to work with SN30 Pro+ firmware 6.02</Description>
+    <RootNamespace>SN30Fix.PatcherApp</RootNamespace>
+    <Description>Patches the classic 8BitDo Ultimate Software to work with SN30 Pro+ firmware 6.02.</Description>
   </PropertyGroup>
-  <!-- Normal builds use the dnlib NuGet package. LocalDnlib lets an offline build point at a dnlib.dll. -->
-  <ItemGroup Condition="'$(LocalDnlib)' == ''">
-    <PackageReference Include="dnlib" Version="4.5.0" />
+  <ItemGroup>
+    <ProjectReference Include="..\SN30Patcher.Core\SN30Patcher.Core.csproj" />
+    <!-- Built first, then embedded (not referenced): written next to the patched exe when the diag option is used. -->
+    <ProjectReference Include="..\SN30Diag\SN30Diag.csproj" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=net45" />
   </ItemGroup>
-  <ItemGroup Condition="'$(LocalDnlib)' != ''">
-    <Reference Include="dnlib"><HintPath>$(LocalDnlib)</HintPath></Reference>
-  </ItemGroup>
+  <Target Name="EmbedDiagnosticsAssembly" AfterTargets="ResolveReferences">
+    <MSBuild Projects="..\SN30Diag\SN30Diag.csproj" Targets="GetTargetPath" Properties="TargetFramework=net45;Configuration=$(Configuration)">
+      <Output TaskParameter="TargetOutputs" ItemName="DiagnosticsAssembly" />
+    </MSBuild>
+    <ItemGroup>
+      <EmbeddedResource Include="@(DiagnosticsAssembly)" LogicalName="SN30Diag.dll" />
+    </ItemGroup>
+  </Target>
 </Project>

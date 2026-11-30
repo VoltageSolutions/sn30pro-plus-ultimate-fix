@@ -1,0 +1,27 @@
+<Project>
+  <!-- Settings shared by every project in the repository. -->
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+
+    <Version>1.0.0</Version>
+    <Authors>Voltage Solutions</Authors>
+    <Company>Voltage Solutions</Company>
+    <Product>SN30 Pro+ 6.02 Fix</Product>
+    <Copyright>Copyright (c) 2026 Voltage Solutions</Copyright>
+    <RepositoryUrl>https://github.com/VoltageSolutions/sn30pro-plus-ultimate-fix</RepositoryUrl>
+    <Deterministic>true</Deterministic>
+
+    <!-- Code analysis: the .NET SDK's built-in analyzers plus the code-style rules in .editorconfig. -->
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+  </PropertyGroup>
+
+  <!-- GitHub Actions sets CI=true: warnings fail the build there. -->
+  <PropertyGroup Condition="'$(CI)' == 'true'">
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+</Project>
