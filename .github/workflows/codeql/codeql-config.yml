@@ -1,9 +1,0 @@
-name: SN30ProPlusUltimateFix CodeQL config
-queries:
-  - uses: security-and-quality
-paths-ignore:
-  - tests/**
-  - '**/bin/**'
-  - '**/obj/**'
-  - '**/build/**'
-  - '**/target/**'
