@@ -6,6 +6,6 @@
     <Description>Adds the SN30 Pro+ firmware 6.02 handshake to 8BitDo Ultimate Software.</Description>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="dnlib" Version="4.5.0" />
+    <PackageReference Include="dnlib" Version="5.0.0" />
   </ItemGroup>
 </Project>
